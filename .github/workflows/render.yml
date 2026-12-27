@@ -1,0 +1,33 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      clip:
+        description: nome do video (pasta em bounce/clips), ou "demo"
+        required: true
+        default: demo
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar dependencias
+        run: |
+          pip install numpy scipy pillow opencv-python-headless soundfile pocketsphinx edge-tts kokoro-onnx bpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Desenhar video
+        run: bash ci/render.sh "${{ inputs.clip }}"
+      - name: Publicar em Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="video-${{ inputs.clip }}-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$TAG" "bounce/clips/${{ inputs.clip }}/out_tworuletown.mp4" \
+            --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Video gerado automaticamente"
+          echo "Link: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/out_tworuletown.mp4"
