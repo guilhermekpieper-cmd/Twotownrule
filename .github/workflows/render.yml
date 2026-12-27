@@ -20,7 +20,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           pip install numpy scipy pillow opencv-python-headless soundfile pocketsphinx edge-tts kokoro-onnx bpy
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libxi6 libxkbcommon0 libxrender1 libsm6 libice6 libxext6 libx11-6 libxxf86vm1 libxfixes3
       - name: Desenhar video
         run: bash ci/render.sh "${{ inputs.clip }}"
       - name: Publicar em Release
