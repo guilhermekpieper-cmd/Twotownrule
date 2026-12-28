@@ -10,7 +10,7 @@ JSON
 if [ "$CLIP" = "demo" ]; then
   python3 make_video.py demo
 else
-  python3 make_video.py voice "$CLIP" --target 30
+  python3 make_video.py voice "$CLIP" --target ${TARGET:-32.6}
   python3 make_video.py check "$CLIP"
   python3 make_video.py final "$CLIP"
 fi
