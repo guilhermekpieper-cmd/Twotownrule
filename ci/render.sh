@@ -10,7 +10,9 @@ JSON
 if [ "$CLIP" = "demo" ]; then
   python3 make_video.py demo
 else
-  python3 make_video.py voice "$CLIP" --target ${TARGET:-32.6}
+  DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "bounce/clips/$CLIP/audio/vo_raw.mp3")
+  [ -f "bounce/clips/$CLIP/audio/music.wav" ] || ffmpeg -v error -y -stream_loop -1 -i marca/musica.mp3 -t "$DUR" -ar 48000 -ac 2 "bounce/clips/$CLIP/audio/music.wav"
+  python3 make_video.py voice "$CLIP" --target "$DUR"
   python3 make_video.py check "$CLIP"
   python3 make_video.py final "$CLIP"
 fi
