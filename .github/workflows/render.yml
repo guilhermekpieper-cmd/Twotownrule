@@ -88,5 +88,5 @@ jobs:
         run: |
           TAG="video-${{ inputs.clip }}-$(date -u +%Y%m%d-%H%M)"
           gh release create "$TAG" "bounce/clips/${{ inputs.clip }}/out_tworuletown.mp4" \
-            --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Video gerado automaticamente"
+            --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "$(cat bounce/clips/${{ inputs.clip }}/CREDITOS.txt)"
           echo "Link: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/out_tworuletown.mp4"
