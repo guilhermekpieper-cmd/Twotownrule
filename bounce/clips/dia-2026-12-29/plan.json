@@ -243,6 +243,32 @@
    "life": [
     1,
     0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "mia",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "mia",
+     "size": "close",
+     "az": 12,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
    ]
   },
   {
@@ -348,6 +374,32 @@
    "life": [
     1,
     0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "mia",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "mia",
+     "size": "close",
+     "az": -10,
+     "height": "chest"
+    }
    ]
   },
   {
